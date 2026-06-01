@@ -35,7 +35,7 @@ import com.mirth.commons.encryption.KeyEncryptor;
 import com.mirth.commons.encryption.Output;
 import com.mirth.commons.encryption.util.EncryptionUtil;
 import com.mirth.connect.model.EncryptionSettings;
-import com.sun.crypto.provider.SunJCE;
+// SunJCE class referenced by name string to avoid dependency on internal Java API
 
 public class KeyEncryptorTest {
 
@@ -65,7 +65,7 @@ public class KeyEncryptorTest {
         EncryptionSettings encryptionSettings = new EncryptionSettings();
         encryptionSettings.setEncryptionAlgorithm("AES/CBC/PKCS5Padding");
         encryptionSettings.setEncryptionKeyLength(128);
-        encryptionSettings.setSecurityProvider(SunJCE.class.getName());
+        encryptionSettings.setSecurityProvider("com.sun.crypto.provider.SunJCE");
         encryptionSettings.setEncryptionCharset(StandardCharsets.UTF_8.name());
         testEncryptAndDecrypt(encryptionSettings);
     }
@@ -161,7 +161,7 @@ public class KeyEncryptorTest {
         EncryptionSettings oldEncryptionSettings = new EncryptionSettings();
         oldEncryptionSettings.setEncryptionAlgorithm("AES/CBC/PKCS5Padding");
         oldEncryptionSettings.setEncryptionKeyLength(128);
-        oldEncryptionSettings.setSecurityProvider(SunJCE.class.getName());
+        oldEncryptionSettings.setSecurityProvider("com.sun.crypto.provider.SunJCE");
         oldEncryptionSettings.setEncryptionCharset(StandardCharsets.UTF_8.name());
 
         EncryptionSettings encryptionSettings = new EncryptionSettings();
@@ -225,7 +225,7 @@ public class KeyEncryptorTest {
         EncryptionSettings encryptionSettings = new EncryptionSettings();
         encryptionSettings.setEncryptionAlgorithm("DES/CBC/PKCS5Padding");
         encryptionSettings.setEncryptionKeyLength(56);
-        encryptionSettings.setSecurityProvider(SunJCE.class.getName());
+        encryptionSettings.setSecurityProvider("com.sun.crypto.provider.SunJCE");
         encryptionSettings.setEncryptionCharset(StandardCharsets.UTF_8.name());
         testEncryptAndDecrypt(encryptionSettings);
     }

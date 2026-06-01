@@ -81,15 +81,13 @@
 
 		<javac srcdir="${src}" destdir="${classes}" debug="on" includeAntRuntime="false">
 			<classpath refid="classpath" />
-			<!-- Uncomment the following and add additional dashes in front of the arguments to allow Java 9+
-				<compilerarg value="-add-modules" />
-				<compilerarg value="java.sql.rowset,java.xml.ws" />
-				<compilerarg value="-add-exports" />
+				<compilerarg value="--add-modules" />
+				<compilerarg value="java.sql.rowset" />
+				<compilerarg value="--add-exports" />
 				<compilerarg value="java.sql.rowset/com.sun.rowset=ALL-UNNAMED" />
-			-->
-		</javac>
+			</javac>
 
-		<!-- create version.properties file -->
+			<!-- create version.properties file -->
 		<propertyfile file="version.properties">
 			<entry key="mirth.version" value="${version}" />
 			<entry key="mirth.date" type="date" value="today" pattern="MMMM d, yyyy" />
@@ -1028,7 +1026,7 @@
 
 			<manifest>
 				<attribute name="Main-Class" value="com.mirth.connect.server.launcher.MirthLauncher" />
-				<attribute name="Class-Path" value="server-lib/commons/commons-io-2.13.0.jar server-lib/commons/commons-configuration2-2.8.0.jar server-lib/commons/commons-lang3-3.13.0.jar server-lib/commons/commons-logging-1.2.jar server-lib/commons/commons-beanutils-1.9.4.jar server-lib/commons/commons-text-1.10.0.jar server-lib/commons/commons-collections-3.2.2.jar conf/" />
+				<attribute name="Class-Path" value="server-lib/commons/commons-io-2.13.0.jar server-lib/commons/commons-configuration2-2.8.0.jar server-lib/commons/commons-lang3-3.13.0.jar server-lib/commons/commons-logging-1.2.jar server-lib/commons/commons-beanutils-1.9.4.jar server-lib/commons/commons-text-1.12.0.jar server-lib/commons/commons-collections-3.2.2.jar conf/" />
 			</manifest>
 		</jar>
 		
@@ -1135,12 +1133,10 @@
 		
 		<javadoc sourcepath="${src}:${jdk_src_path}" destdir="${docs.javadocs.userapi}" packagenames="com.mirth.connect.server.userutil,com.mirth.connect.userutil,com.mirth.connect.plugins.httpauth.userutil" link="https://docs.oracle.com/javase/8/docs/api/">
 			<classpath refid="classpath" />
-			<!-- Uncomment the following and add additional dashes in front of the arguments to allow Java 9+
 				<arg line="-html5"/>
-				<arg line="-add-modules java.sql.rowset"/>
-				<arg line="-add-exports java.sql.rowset/com.sun.rowset=ALL-UNNAMED"/>
-			-->
-		</javadoc>
+				<arg line="--add-modules java.sql.rowset"/>
+				<arg line="--add-exports java.sql.rowset/com.sun.rowset=ALL-UNNAMED"/>
+			</javadoc>
 	</target>
 
 	<target name="create-derby-db" depends="compile">
@@ -1152,8 +1148,8 @@
 				<pathelement location="classes" />
 				<pathelement location="${setup.conf}" />
 				<fileset dir="${lib}">
-					<include name="log4j/log4j-api-2.17.2.jar" />
-					<include name="log4j/log4j-core-2.17.2.jar" />
+					<include name="log4j/log4j-api-2.26.0.jar" />
+					<include name="log4j/log4j-core-2.26.0.jar" />
 					<include name="database/derby-10.10.2.0.jar" />
 					<include name="database/derbytools-10.10.2.0.jar" />
 					<include name="commons/commons-io-2.13.0.jar" />
@@ -1201,15 +1197,13 @@
 		
 		<javac srcdir="${test}" destdir="${test_classes}" debug="on" includeAntRuntime="false">
 			<classpath refid="testclasspath" />
-			<!-- Uncomment the following and add additional dashes in front of the arguments to allow Java 9+
-				<compilerarg value="-add-modules" />
-				<compilerarg value="java.sql.rowset,java.xml.ws" />
-				<compilerarg value="-add-exports" />
+				<compilerarg value="--add-modules" />
+				<compilerarg value="java.sql.rowset" />
+				<compilerarg value="--add-exports" />
 				<compilerarg value="java.sql.rowset/com.sun.rowset=ALL-UNNAMED" />
-			-->
-		</javac>
+			</javac>
 		
-		<copy todir="${test_classes}">
+			<copy todir="${test_classes}">
 			<fileset dir="${test}">
 				<include name="**/*.xml" />
 			</fileset>
@@ -1234,15 +1228,13 @@
 			<junit haltonfailure="false" fork="true" forkmode="once">
 				<jvmarg value="-Xms128m" />
 				<jvmarg value="-Xmx2048m" />
-				<!-- Uncomment the following and add additional dashes in front of the arguments to allow Java 9+
-					<jvmarg value="-add-opens=java.base/java.util=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.base/java.lang=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.base/java.lang.reflect=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.base/java.text=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.desktop/java.awt=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.desktop/java.awt.font=ALL-UNNAMED" />
-					<jvmarg value="-add-opens=java.xml/com.sun.org.apache.xalan.internal.xsltc.trax=ALL-UNNAMED" />
-				-->
+					<jvmarg value="--add-opens=java.base/java.util=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.base/java.lang=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.base/java.text=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.desktop/java.awt=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.desktop/java.awt.font=ALL-UNNAMED" />
+					<jvmarg value="--add-opens=java.xml/com.sun.org.apache.xalan.internal.xsltc.trax=ALL-UNNAMED" />
 				<classpath>
 					<path refid="testclasspath" />
 					<dirset dir="${test_classes}"/>

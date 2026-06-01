@@ -27,7 +27,7 @@ public class UIConstants {
     public static final String EOL_MAC = "\r";
     // for Frame
     public static final int TASK_PANE_WIDTH = 170;
-    public static final String TITLE_TEXT = "Mirth Connect Administrator";
+    public static final String TITLE_TEXT = "Mirth Connect Administrator (Hotfix 1)";
     public static final int MIRTH_WIDTH = 950;
     public static final int MIRTH_HEIGHT = 650;
     public static final ImageIcon MIRTH_FAVICON = new ImageIcon(com.mirth.connect.client.ui.Frame.class.getResource("images/NG_MC_Icon_32x32.png"));
