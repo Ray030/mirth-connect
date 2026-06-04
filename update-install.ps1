@@ -120,6 +120,18 @@ foreach ($jar in $oldJars) {
 }
 Write-OK "Removed $removedCount old JAR(s)."
 
+Write-Step "Deploying fixed log4j2.properties"
+# conf\ is skipped during the bulk copy to preserve mirth.properties / keystores.
+# log4j2.properties is safe to overwrite — it contains only logging config.
+$srcLog4j2  = Join-Path $PSScriptRoot "server\conf\log4j2.properties"
+$destLog4j2 = Join-Path $InstallDir  "conf\log4j2.properties"
+if (Test-Path $srcLog4j2) {
+    Copy-Item $srcLog4j2 $destLog4j2 -Force
+    Write-OK "log4j2.properties deployed (log4j 2.26.0 compatible)."
+} else {
+    Write-Warn "server\conf\log4j2.properties not found - skipping."
+}
+
 Write-Step "Copying updated files"
 
 $skipDirs = @("conf")
