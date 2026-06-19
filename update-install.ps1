@@ -173,6 +173,47 @@ if (Test-Path $patchedLauncher) {
             Write-OK "Launcher cache cleared."
         }
         Write-OK "Patched launcher deployed to $LauncherDir"
+
+        # Update the launcher's own lib\ JARs (its private classpath, not the downloaded cache)
+        Write-Step "Updating launcher lib JARs"
+        $launcherLib = Join-Path $LauncherDir "lib"
+        if (Test-Path $launcherLib) {
+            # log4j: remove 2.19.0, install 2.26.0
+            $oldLog4j = @("log4j-api-2.19.0.jar", "log4j-core-2.19.0.jar")
+            foreach ($jar in $oldLog4j) {
+                $old = Join-Path $launcherLib $jar
+                if (Test-Path $old) { Remove-Item $old -Force; Write-Host "    Removed: $jar" -ForegroundColor Yellow }
+            }
+            $log4jSrc = Join-Path $PSScriptRoot "client\lib"
+            foreach ($jar in @("log4j-api-2.26.0.jar", "log4j-core-2.26.0.jar")) {
+                $src = Join-Path $log4jSrc $jar
+                if (Test-Path $src) {
+                    Copy-Item $src $launcherLib -Force
+                    Write-Host "    Copied : $jar" -ForegroundColor Green
+                } else {
+                    Write-Warn "Source not found: $src"
+                }
+            }
+            # BouncyCastle: remove 1.78.1, install 1.80
+            $oldBC = @("bcpkix-jdk18on-1.78.1.jar", "bcprov-jdk18on-1.78.1.jar", "bcutil-jdk18on-1.78.1.jar")
+            foreach ($jar in $oldBC) {
+                $old = Join-Path $launcherLib $jar
+                if (Test-Path $old) { Remove-Item $old -Force; Write-Host "    Removed: $jar" -ForegroundColor Yellow }
+            }
+            $bcSrc = Join-Path $PSScriptRoot "server\lib"
+            foreach ($jar in @("bcpkix-jdk18on-1.80.jar", "bcprov-jdk18on-1.80.jar", "bcutil-jdk18on-1.80.jar")) {
+                $src = Join-Path $bcSrc $jar
+                if (Test-Path $src) {
+                    Copy-Item $src $launcherLib -Force
+                    Write-Host "    Copied : $jar" -ForegroundColor Green
+                } else {
+                    Write-Warn "Source not found: $src"
+                }
+            }
+            Write-OK "Launcher lib JARs updated."
+        } else {
+            Write-Warn "Launcher lib dir not found: $launcherLib - skipping."
+        }
     } else {
         Write-Warn "Launcher dir not found: $LauncherDir - skipping launcher update."
     }
@@ -198,4 +239,5 @@ Write-Host "  Administrator Launcher note:" -ForegroundColor Yellow
 Write-Host "    The patched mirth-client-launcher.jar has been deployed automatically."
 Write-Host "    It trusts the RSA 2048 signing cert used for all client JARs."
 Write-Host "    The launcher cache was cleared and will re-download JARs on next connect."
+Write-Host "    Launcher lib JARs updated: log4j 2.19.0->2.26.0, BC 1.78.1->1.80."
 Write-Host ""
